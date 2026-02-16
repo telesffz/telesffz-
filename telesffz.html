@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>telesffz🎀</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+            background: #000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 680px;
+        }
+
+        .modal {
+            background: linear-gradient(135deg, #5a2d4a 0%, #3d1f32 100%);
+            border-radius: 20px;
+            padding: 3px;
+            box-shadow: 0 20px 60px rgba(255, 51, 153, 0.3);
+        }
+
+        .modal-inner {
+            background: #1a1a1a;
+            border-radius: 18px;
+            border: 2px solid #ff3399;
+            overflow: hidden;
+        }
+
+        .modal-header {
+            background: linear-gradient(90deg, #2a1a24 0%, #1f1519 100%);
+            padding: 20px 25px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 2px solid #ff3399;
+        }
+
+        .modal-title {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .modal-title-icon {
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-title-icon svg {
+            width: 24px;
+            height: 24px;
+            fill: #ff3399;
+        }
+
+        .modal-title h2 {
+            color: #ff3399;
+            font-size: 22px;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        .close-btn {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            border-radius: 50%;
+            color: #fff;
+            font-size: 20px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .close-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .content {
+            display: flex;
+            min-height: 400px;
+        }
+
+        .sidebar {
+            width: 80px;
+            background: #0a0a0a;
+            display: flex;
+            flex-direction: column;
+            padding: 20px 0;
+            gap: 8px;
+            border-right: 1px solid #333;
+        }
+
+        .sidebar-btn {
+            width: 50px;
+            height: 50px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid transparent;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .sidebar-btn:hover {
+            background: rgba(255, 51, 153, 0.2);
+            border-color: #ff3399;
+        }
+
+        .sidebar-btn.active {
+            background: linear-gradient(135deg, #ff3399 0%, #ff1177 100%);
+            border-color: #ff3399;
+            box-shadow: 0 0 20px rgba(255, 51, 153, 0.5);
+        }
+
+        .sidebar-btn svg {
+            width: 24px;
+            height: 24px;
+            fill: #fff;
+        }
+
+        .main-content {
+            flex: 1;
+            padding: 30px 35px;
+        }
+
+        .section {
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        .toggle-item {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 20px 25px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 72px;
+        }
+
+        .toggle-label {
+            color: #fff;
+            font-size: 16px;
+            font-weight: 500;
+        }
+
+        .toggle-switch {
+            position: relative;
+            width: 60px;
+            height: 32px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+            flex-shrink: 0;
+        }
+
+        .toggle-switch.on {
+            background: linear-gradient(90deg, #ff3399 0%, #ff1177 100%);
+        }
+
+        .toggle-switch::after {
+            content: '';
+            position: absolute;
+            width: 26px;
+            height: 26px;
+            background: #fff;
+            border-radius: 50%;
+            top: 3px;
+            left: 3px;
+            transition: all 0.3s;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+
+        .toggle-switch.on::after {
+            left: 31px;
+        }
+
+        .slider-item {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 20px 25px;
+            margin-bottom: 20px;
+            height: 72px;
+        }
+
+        .slider-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .slider-label {
+            color: #fff;
+            font-size: 16px;
+            font-weight: 500;
+        }
+
+        .slider-value {
+            color: #ff3399;
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .slider-track {
+            position: relative;
+            width: 100%;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 3px;
+            cursor: pointer;
+        }
+
+        .slider-progress {
+            position: absolute;
+            height: 100%;
+            background: linear-gradient(90deg, #ff3399 0%, #ff1177 100%);
+            border-radius: 3px;
+            transition: width 0.1s;
+        }
+
+        .slider-thumb {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: #ff3399;
+            border: 3px solid #fff;
+            border-radius: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            cursor: grab;
+            box-shadow: 0 2px 8px rgba(255, 51, 153, 0.5);
+            transition: left 0.1s;
+        }
+
+        .slider-thumb:active {
+            cursor: grabbing;
+            transform: translate(-50%, -50%) scale(1.2);
+        }
+
+        .inject-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .inject-btn {
+            background: linear-gradient(135deg, #ff3399 0%, #ff1177 100%);
+            border: none;
+            border-radius: 12px;
+            padding: 18px 25px;
+            color: #fff;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            box-shadow: 0 4px 15px rgba(255, 51, 153, 0.3);
+            height: 60px;
+        }
+
+        .inject-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 51, 153, 0.5);
+        }
+
+        .inject-btn:active {
+            transform: translateY(0);
+        }
+
+        .inject-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .inject-btn svg {
+            width: 20px;
+            height: 20px;
+            fill: #fff;
+        }
+
+        .game-choice-btn {
+            background: linear-gradient(135deg, #ff3399 0%, #ff1177 100%);
+            border: none;
+            border-radius: 12px;
+            padding: 18px 25px;
+            color: #fff;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            box-shadow: 0 4px 15px rgba(255, 51, 153, 0.3);
+            height: 60px;
+            width: 100%;
+        }
+
+        .game-choice-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 51, 153, 0.5);
+        }
+
+        .status-box {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 20px 25px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #888;
+            font-size: 15px;
+            height: 72px;
+        }
+
+        .status-box.success {
+            border-color: #00ff88;
+            color: #00ff88;
+        }
+
+        .status-box.injecting {
+            border-color: #ff3399;
+            color: #ff3399;
+        }
+
+        .loading-spinner {
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255, 255, 255, 0.1);
+            border-top-color: #ff3399;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        .game-choices {
+            display: none;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .game-choices.show {
+            display: flex;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        @media (max-width: 600px) {
+            .sidebar {
+                width: 60px;
+            }
+
+            .sidebar-btn {
+                width: 40px;
+                height: 40px;
+            }
+
+            .main-content {
+                padding: 20px;
+            }
+
+            .modal-header {
+                padding: 15px 20px;
+            }
+
+            .modal-title h2 {
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="modal">
+            <div class="modal-inner">
+                <div class="modal-header" id="aimbot-header">
+                    <div class="modal-title">
+                        <div class="modal-title-icon">
+                            <svg viewBox="0 0 24 24">
+                                <circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/>
+                                <circle cx="12" cy="12" r="3"/>
+                                <line x1="12" y1="2" x2="12" y2="6" stroke="currentColor" stroke-width="2"/>
+                                <line x1="12" y1="18" x2="12" y2="22" stroke="currentColor" stroke-width="2"/>
+                                <line x1="2" y1="12" x2="6" y2="12" stroke="currentColor" stroke-width="2"/>
+                                <line x1="18" y1="12" x2="22" y2="12" stroke="currentColor" stroke-width="2"/>
+                            </svg>
+                        </div>
+                        <h2 id="section-title">AIMBOT</h2>
+                    </div>
+                    <button class="close-btn">✕</button>
+                </div>
+
+                <div class="content">
+                    <div class="sidebar">
+                        <button class="sidebar-btn active" data-section="aimbot">
+                            <svg viewBox="0 0 24 24">
+                                <circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/>
+                                <circle cx="12" cy="12" r="3"/>
+                                <line x1="12" y1="2" x2="12" y2="6" stroke="currentColor" stroke-width="2"/>
+                                <line x1="12" y1="18" x2="12" y2="22" stroke="currentColor" stroke-width="2"/>
+                                <line x1="2" y1="12" x2="6" y2="12" stroke="currentColor" stroke-width="2"/>
+                                <line x1="18" y1="12" x2="22" y2="12" stroke="currentColor" stroke-width="2"/>
+                            </svg>
+                        </button>
+
+                        <button class="sidebar-btn" data-section="arma">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M12 2L4 6v4c0 5.5 3.8 10.7 8 12 4.2-1.3 8-6.5 8-12V6l-8-4zm0 2.2l6 3v3.8c0 4.5-3.1 8.7-6 9.9-2.9-1.2-6-5.4-6-9.9V7.2l6-3z"/>
+                                <rect x="9" y="8" width="6" height="8" rx="1"/>
+                            </svg>
+                        </button>
+
+                        <button class="sidebar-btn" data-section="diversos">
+                            <svg viewBox="0 0 24 24">
+                                <rect x="3" y="3" width="8" height="8" rx="1"/>
+                                <rect x="13" y="3" width="8" height="8" rx="1"/>
+                                <rect x="3" y="13" width="8" height="8" rx="1"/>
+                                <rect x="13" y="13" width="8" height="8" rx="1"/>
+                            </svg>
+                        </button>
+
+                        <button class="sidebar-btn" data-section="seguranca">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M12 2L4 6v4c0 5.5 3.8 10.7 8 12 4.2-1.3 8-6.5 8-12V6l-8-4zm0 2.2l6 3v3.8c0 4.5-3.1 8.7-6 9.9-2.9-1.2-6-5.4-6-9.9V7.2l6-3z"/>
+                                <path d="M10 12l2 2 4-4"/>
+                            </svg>
+                        </button>
+
+                        <button class="sidebar-btn" data-section="inject">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M12 2L2 7v10l10 5 10-5V7L12 2zm0 2.5l7 3.5v7l-7 3.5-7-3.5V8l7-3.5z"/>
+                                <circle cx="12" cy="12" r="3"/>
+                            </svg>
+                        </button>
+                    </div>
+
+                    <div class="main-content">
+                        <!-- AIMBOT Section -->
+                        <div class="section active" id="aimbot">
+                            <div class="toggle-item">
+                                <span class="toggle-label">Aimbot</span>
+                                <div class="toggle-switch" onclick="this.classList.toggle('on')"></div>
+                            </div>
+
+                            <div class="toggle-item">
+                                <span class="toggle-label">Aumentar Precisão</span>
+                                <div class="toggle-switch" onclick="this.classList.toggle('on')"></div>
+                            </div>
+
+                            <div class="slider-item">
+                                <div class="slider-header">
+                                    <span class="slider-label">FOV</span>
+                                    <span class="slider-value" id="fov-value">10</span>
+                                </div>
+                                <div class="slider-track" id="fov-slider">
+                                    <div class="slider-progress" style="width: 10%"></div>
+                                    <div class="slider-thumb" style="left: 10%"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- ARMA Section -->
+                        <div class="section" id="arma">
+                            <div class="toggle-item">
+                                <span class="toggle-label">Sem Recuo</span>
+                                <div class="toggle-switch" onclick="this.classList.toggle('on')"></div>
+                            </div>
+
+                            <div class="toggle-item">
+                                <span class="toggle-label">Aumentar Precisão</span>
+                                <div class="toggle-switch" onclick="this.classList.toggle('on')"></div>
+                            </div>
+                        </div>
+
+                        <!-- DIVERSOS Section -->
+                        <div class="section" id="diversos">
+                            <div class="toggle-item">
+                                <span class="toggle-label">Forçar 120 FPS</span>
+                                <div class="toggle-switch" onclick="this.classList.toggle('on')"></div>
+                            </div>
+
+                            <div class="toggle-item">
+                                <span class="toggle-label">Otimização Rápida</span>
+                                <div class="toggle-switch" onclick="this.classList.toggle('on')"></div>
+                            </div>
+                        </div>
+
+                        <!-- SEGURANÇA Section -->
+                        <div class="section" id="seguranca">
+                            <div class="slider-item">
+                                <div class="slider-header">
+                                    <span class="slider-label">Nível de Proteção</span>
+                                    <span class="slider-value" id="protection-value">50</span>
+                                </div>
+                                <div class="slider-track" id="protection-slider">
+                                    <div class="slider-progress" style="width: 50%"></div>
+                                    <div class="slider-thumb" style="left: 50%"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- INJECT Section -->
+                        <div class="section" id="inject">
+                            <div class="inject-buttons" id="inject-buttons-initial">
+                                <button class="inject-btn" id="inject-ff-btn">
+                                    <svg viewBox="0 0 24 24">
+                                        <circle cx="12" cy="12" r="3"/>
+                                        <path d="M12 2L2 7v10l10 5 10-5V7L12 2z"/>
+                                    </svg>
+                                    INJETAR NO FF
+                                </button>
+
+                                <button class="inject-btn" id="inject-ff-max-btn">
+                                    <svg viewBox="0 0 24 24">
+                                        <circle cx="12" cy="12" r="3"/>
+                                        <path d="M12 2L2 7v10l10 5 10-5V7L12 2z"/>
+                                    </svg>
+                                    INJETAR NO FF MAX
+                                </button>
+                            </div>
+
+                            <div class="status-box" id="status-box">
+                                <div class="loading-spinner" style="display: none;" id="loading-spinner"></div>
+                                <span id="status-text">Aguardando injeção...</span>
+                            </div>
+
+                            <div class="game-choices" id="game-choices">
+                                <button class="game-choice-btn" onclick="openGame('normal')">
+                                    🎮 ABRIR FF NORMAL
+                                </button>
+                                <button class="game-choice-btn" onclick="openGame('max')">
+                                    🎮 ABRIR FF MAX
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // META AIMBOT Configuration
+        const metaAimbotConfig = {
+            "always_run_in_app": true,
+            "icon": {
+                "color": "red",
+                "glyph": "user-cog"
+            },
+            "name": "META AIMBOT",
+            "gameName": "Free Fire",
+            "gameVersion": "Version Vip Free",
+            "headtrackingValue": 3000.0
+        };
+
+        // Game optimization function
+        function gameOptimization() {
+            disableNotifications();
+            disableFeatures();
+            addHeadtracking();
+        }
+
+        function disableNotifications() {
+            console.log('Notifications disabled for optimal performance');
+        }
+
+        function disableFeatures() {
+            console.log('Unnecessary features disabled');
+        }
+
+        function addHeadtracking() {
+            const headtracking = metaAimbotConfig.headtrackingValue;
+            console.log('Headtracking enabled with value:', headtracking);
+        }
+
+        // Sidebar navigation
+        const sidebarBtns = document.querySelectorAll('.sidebar-btn');
+        const sections = document.querySelectorAll('.section');
+        const sectionTitle = document.getElementById('section-title');
+
+        const titles = {
+            'aimbot': 'AIMBOT',
+            'arma': 'ARMA',
+            'diversos': 'DIVERSOS',
+            'seguranca': 'SEGURANÇA',
+            'inject': 'telesffz🎀'
+        };
+
+        const icons = {
+            'aimbot': `<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3"/><line x1="12" y1="2" x2="12" y2="6" stroke="currentColor" stroke-width="2"/><line x1="12" y1="18" x2="12" y2="22" stroke="currentColor" stroke-width="2"/><line x1="2" y1="12" x2="6" y2="12" stroke="currentColor" stroke-width="2"/><line x1="18" y1="12" x2="22" y2="12" stroke="currentColor" stroke-width="2"/></svg>`,
+            'arma': `<svg viewBox="0 0 24 24"><path d="M12 2L4 6v4c0 5.5 3.8 10.7 8 12 4.2-1.3 8-6.5 8-12V6l-8-4zm0 2.2l6 3v3.8c0 4.5-3.1 8.7-6 9.9-2.9-1.2-6-5.4-6-9.9V7.2l6-3z"/><rect x="9" y="8" width="6" height="8" rx="1"/></svg>`,
+            'diversos': `<svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><rect x="13" y="13" width="8" height="8" rx="1"/></svg>`,
+            'seguranca': `<svg viewBox="0 0 24 24"><path d="M12 2L4 6v4c0 5.5 3.8 10.7 8 12 4.2-1.3 8-6.5 8-12V6l-8-4zm0 2.2l6 3v3.8c0 4.5-3.1 8.7-6 9.9-2.9-1.2-6-5.4-6-9.9V7.2l6-3z"/><path d="M10 12l2 2 4-4"/></svg>`,
+            'inject': `<svg viewBox="0 0 24 24"><path d="M12 2L2 7v10l10 5 10-5V7L12 2zm0 2.5l7 3.5v7l-7 3.5-7-3.5V8l7-3.5z"/><circle cx="12" cy="12" r="3"/></svg>`
+        };
+
+        sidebarBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const sectionId = btn.dataset.section;
+                
+                sidebarBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                
+                sections.forEach(s => s.classList.remove('active'));
+                document.getElementById(sectionId).classList.add('active');
+                
+                sectionTitle.textContent = titles[sectionId];
+                document.querySelector('.modal-title-icon').innerHTML = icons[sectionId];
+            });
+        });
+
+        // Slider functionality
+        function initSlider(sliderId, valueId, min = 0, max = 100) {
+            const slider = document.getElementById(sliderId);
+            const valueDisplay = document.getElementById(valueId);
+            const thumb = slider.querySelector('.slider-thumb');
+            const progress = slider.querySelector('.slider-progress');
+            let isDragging = false;
+
+            function updateSlider(clientX) {
+                const rect = slider.getBoundingClientRect();
+                let percent = ((clientX - rect.left) / rect.width) * 100;
+                percent = Math.max(0, Math.min(100, percent));
+                
+                const value = Math.round((percent / 100) * (max - min) + min);
+                
+                thumb.style.left = percent + '%';
+                progress.style.width = percent + '%';
+                valueDisplay.textContent = value;
+            }
+
+            slider.addEventListener('mousedown', (e) => {
+                isDragging = true;
+                updateSlider(e.clientX);
+            });
+
+            document.addEventListener('mousemove', (e) => {
+                if (isDragging) {
+                    updateSlider(e.clientX);
+                }
+            });
+
+            document.addEventListener('mouseup', () => {
+                isDragging = false;
+            });
+
+            slider.addEventListener('touchstart', (e) => {
+                isDragging = true;
+                updateSlider(e.touches[0].clientX);
+            });
+
+            document.addEventListener('touchmove', (e) => {
+                if (isDragging) {
+                    updateSlider(e.touches[0].clientX);
+                }
+            });
+
+            document.addEventListener('touchend', () => {
+                isDragging = false;
+            });
+        }
+
+        initSlider('fov-slider', 'fov-value', 0, 100);
+        initSlider('protection-slider', 'protection-value', 0, 100);
+
+        // Injection functionality
+        const injectFFBtn = document.getElementById('inject-ff-btn');
+        const injectFFMaxBtn = document.getElementById('inject-ff-max-btn');
+        const statusBox = document.getElementById('status-box');
+        const statusText = document.getElementById('status-text');
+        const loadingSpinner = document.getElementById('loading-spinner');
+        const injectButtonsInitial = document.getElementById('inject-buttons-initial');
+        const gameChoices = document.getElementById('game-choices');
+
+        function startInjection() {
+            // Run game optimization
+            gameOptimization();
+            
+            // Disable buttons
+            injectFFBtn.disabled = true;
+            injectFFMaxBtn.disabled = true;
+
+            // Show "Injetando..."
+            statusBox.classList.add('injecting');
+            loadingSpinner.style.display = 'block';
+            statusText.textContent = 'Injetando...';
+
+            // After 2 seconds, show success
+            setTimeout(() => {
+                loadingSpinner.style.display = 'none';
+                statusBox.classList.remove('injecting');
+                statusBox.classList.add('success');
+                statusText.textContent = 'Injetado com sucesso 😈';
+
+                // Hide initial buttons
+                injectButtonsInitial.style.display = 'none';
+
+                // Show game options
+                gameChoices.classList.add('show');
+            }, 2000);
+        }
+
+        function openGame(type) {
+            let intentUrl;
+            
+            if (type === 'normal') {
+                intentUrl = 'intent://#Intent;scheme=freefire;package=com.dts.freefireth;end';
+            } else {
+                intentUrl = 'intent://#Intent;scheme=freefire;package=com.dts.freefiremax;end';
+            }
+
+            // Try to open the game
+            window.location.href = intentUrl;
+        }
+
+        // Add click event to buttons
+        injectFFBtn.addEventListener('click', startInjection);
+        injectFFMaxBtn.addEventListener('click', startInjection);
+    </script>
+</body>
+</html>
